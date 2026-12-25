@@ -844,3 +844,17 @@
 - 来源 4 条全部抓正文核验。
 - **域现状**：`Cognition/Biology` 24 个节点（2 growing / 22 seed）。
 - 全库 lint 为 0 errors / 0 warnings / 0 info。
+
+## [2026-12-26] ingest | RL 辅助任务学习家族 7 概念（多任务/辅助任务/PPO/优势函数/UNREAL/PPG/Actor-Critic）
+
+- 新增 7 个概念页（Cognition/Model，均 growing, confidence high）：
+  - 多任务学习（MTL）— 多相关任务共享表征联合训练；子类：联合/自主/辅助任务三支
+  - 辅助任务学习 — MTL 非对称子类；主任务+辅助任务，辅助输出推理时不用
+  - Actor-Critic — 策略网络+价值网络，优势连接；现代 AC 是 PPO 的基础
+  - 优势函数 — A(s,a)=Q(s,a)−V(s)；MC/TD/GAE 三种估计的偏差-方差权衡
+  - PPO — 裁剪替代目标 L^CLIP；min(rÂ, clip(r)Â) 的"保守家长"直觉；AC+GAE
+  - UNREAL — A3C + 辅助任务（Pixel Control/Reward Prediction/VF Replay）；消融：控制>预测>重建
+  - PPG — 两阶段交替（policy phase + auxiliary phase）；disjoint 网络 + KL 克隆蒸馏
+- 关系网：多任务学习 ↔ 辅助任务学习 ↔ UNREAL/PPG；PPO ↔ Actor-Critic/优势函数/重要性采样
+- 日期按系统时间 2026-12-26，review_due 按年 2027-12-26
+- lint：0 error；7 个新页 0 warning（互相链接已满足 inbound）；遗留 14 warning 为历史 review_due 过期
