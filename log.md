@@ -858,3 +858,14 @@
 - 关系网：多任务学习 ↔ 辅助任务学习 ↔ UNREAL/PPG；PPO ↔ Actor-Critic/优势函数/重要性采样
 - 日期按系统时间 2026-12-26，review_due 按年 2027-12-26
 - lint：0 error；7 个新页 0 warning（互相链接已满足 inbound）；遗留 14 warning 为历史 review_due 过期
+
+## [2026-12-26] ingest | 梯度干扰（Gradient Interference）
+
+- 新增概念页 `Cognition/Model/梯度干扰.md`（growing, confidence high）
+- L1：多目标共享网络训练时不同任务的梯度方向冲突互相抵消，导致优化效率与性能下降
+- L2 子主题：现象与判据（负内积=冲突；正内积才是红利）、Tragic Triad（梯度冲突+幅值主导+高曲率）、
+  解法谱系（改梯度 PCGrad/改权重 loss balancing/改结构 disjoint/改时序 分阶段）、RL 中的表现（AC 的 policy vs value 干扰）
+- 关系：前置 多任务学习/辅助任务学习；应用 PPG；相关 UNREAL/Actor-Critic/损失函数/反向传播；待建 PCGrad/负迁移
+- 3 处「待建：梯度干扰」→ 真实双链（PPG 关系网络 + PPG 正文 + 辅助任务学习风险提示 + UNREAL 后嗣）
+- 日期按系统时间 2026-12-26，review_due 按年 2027-12-26
+- lint：0 error；14 warning 均为历史 review_due 过期（与本次无关）
